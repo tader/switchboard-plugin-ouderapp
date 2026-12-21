@@ -115,11 +115,30 @@ test('refresh remains usable after serialized credentials are loaded in a new pl
   assert.equal(body.password, undefined);
 });
 
+test('missing access token recovers through the existing device session without a password', async t => {
+  const c = conn();
+  delete c.credentials.accessToken;
+  const fetch = t.mock.method(globalThis, 'fetch', async () => json(token()));
+  const updated = await auth().authorize(req(), c);
+  assert.equal(fetch.mock.callCount(), 1);
+  const [url, options] = fetch.mock.calls[0].arguments;
+  assert.equal(url, `${portal}/auth-api/token`);
+  assert.equal(JSON.parse(options.body).password, undefined);
+  assert.ok(updated.credentials.accessToken);
+});
+
+test('password reset during renewal requires user action', async t => {
+  t.mock.method(globalThis, 'fetch', async () => json({ mustResetPassword: true }));
+  await assert.rejects(auth().authorize(req(), conn(), { force: true }), {
+    message: /Change your password/, reauthenticationRequired: true,
+  });
+});
+
 test('invalid/missing stored credentials ask for reconnection before attempting refresh', async t => {
   const fetch = t.mock.method(globalThis, 'fetch', () => { throw new Error('must not fetch'); });
-  for (const override of [{accessToken:''},{refreshToken:''},{username:''},{deviceInfo:null}]) {
+  for (const override of [{refreshToken:''},{username:''},{deviceInfo:null}]) {
     const c=conn();Object.assign(c.credentials,override);
-    await privateFailure(auth().authorize(req(),c,{force:true}),/Reconnect/);
+    await privateFailure(auth().authorize(req(),c,{force:true}),/incomplete.*Reconnect/);
   }
   assert.equal(fetch.mock.callCount(),0);
 });
@@ -178,7 +197,7 @@ test('checks credentials and destinations before renewal or header mutation', as
 test('denied refresh and network/JSON failures never expose private error bodies', async t => {
   for (const status of [400,401,403]) {
     t.mock.method(globalThis, 'fetch', async () => json({ error: 'private-refresh upstream-error' }, status));
-    await privateFailure(auth().authorize(req(), conn(), { force: true }), /Reconnect/);
+    await privateFailure(auth().authorize(req(), conn(), { force: true }), new RegExp(`session renewal.*HTTP ${status}.*Reconnect`));
   }
   globalThis.fetch = async () => { throw new Error('private-password upstream-network'); };
   await privateFailure(auth().connect({ config: config() }), /Could not reach/);

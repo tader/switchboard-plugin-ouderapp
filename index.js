@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import openapi from './openapi.js';
 
 const CLIENT_HEADERS = { 'x-client-name': 'OuderApp', 'x-client-version': '3.66.0' };
-const expired = () => new Error('OuderApp sign-in expired or was revoked. Reconnect your account.');
+const reconnect = reason => Object.assign(new Error(`${reason} Reconnect your account.`), { reauthenticationRequired: true });
 const validToken = value => typeof value === 'string' && value.length > 0 && !/[\x00-\x20\x7f]/.test(value);
 
 export function portalOrigin(value) {
@@ -18,14 +18,18 @@ export function portalOrigin(value) {
   return url.origin;
 }
 
-async function requestJson(url, options = {}, auth = false) {
+async function requestJson(url, options = {}, stage = 'profile verification') {
   let response;
   try {
     response = await fetch(url, { ...options, headers: { ...CLIENT_HEADERS, ...options.headers }, redirect: 'error', signal: options.signal ?? AbortSignal.timeout(30_000) });
   } catch { throw new Error('Could not reach OuderApp. Try again.'); }
   // Upstream bodies and exception messages can contain credentials or family data.
   if (!response.ok) {
-    if (response.status === 401 || response.status === 403 || (auth && response.status === 400)) throw expired();
+    if ([400, 401, 403].includes(response.status)) {
+      const reason = `OuderApp rejected ${stage} (HTTP ${response.status}).`;
+      if (stage === 'session renewal') throw reconnect(reason);
+      throw new Error(reason);
+    }
     throw new Error(`OuderApp returned HTTP ${response.status}.`);
   }
   try { return await response.json(); } catch { throw new Error('OuderApp returned an invalid response.'); }
@@ -102,7 +106,7 @@ export default function setup() {
         if (typeof config.username !== 'string' || !config.username.trim() || typeof config.password !== 'string' || !config.password) throw new Error('Enter your OuderApp username and password.');
         const deviceInfo = { name: 'Switchboard', platform: 'ios', uuid: randomUUID(), version: '18.0', screenHeight: 0, screenWidth: 0, model: 'Switchboard' };
         const username = config.username.trim();
-        const data = await requestJson(`${origin}/auth-api/login`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password: config.password, deviceInfo }) }, true);
+        const data = await requestJson(`${origin}/auth-api/login`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password: config.password, deviceInfo }) }, 'sign-in');
         if (data?.mustResetPassword === true) throw new Error('Change your password in the official OuderApp, then reconnect.');
         const credentials = readToken(data, { username, deviceInfo }, origin);
         if (!credentials.refreshToken) throw new Error('OuderApp did not issue a refresh token. Try signing in again.');
@@ -112,10 +116,12 @@ export default function setup() {
       async authorize(req, conn, opts = {}) {
         const origin = checkRequest(req, conn);
         let c = conn.credentials, refreshed = false;
-        if (!validToken(c?.accessToken)) throw expired();
-        if (opts.force || typeof c.expiresAt !== 'number' || c.expiresAt < Date.now() + 60_000) {
-          if (!validToken(c.refreshToken) || typeof c.username !== 'string' || !c.username || typeof c.deviceInfo?.uuid !== 'string') throw expired();
-          const data = await requestJson(`${origin}/auth-api/token`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: c.username, refreshToken: c.refreshToken, connectionType: 'wifi', deviceInfo: c.deviceInfo }) }, true);
+        if (opts.force || !validToken(c.accessToken) || !Number.isFinite(c.expiresAt) || c.expiresAt < Date.now() + 60_000) {
+          if (!validToken(c.refreshToken) || typeof c.username !== 'string' || !c.username || typeof c.deviceInfo?.uuid !== 'string' || !c.deviceInfo.uuid) {
+            throw reconnect('Stored OuderApp renewal credentials are incomplete.');
+          }
+          const data = await requestJson(`${origin}/auth-api/token`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: c.username, refreshToken: c.refreshToken, connectionType: 'wifi', deviceInfo: c.deviceInfo }) }, 'session renewal');
+          if (data?.mustResetPassword === true) throw reconnect('Change your password in the official OuderApp first.');
           c = readToken(data, c, origin);
           // Persist a rotation before any subsequent profile/network request can fail.
           if (opts.persistCredentials) await opts.persistCredentials(c);
