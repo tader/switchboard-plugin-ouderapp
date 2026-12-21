@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/tader/switchboard-plugin-ouderapp/compare/v0.1.0...v0.1.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* recover missing access tokens and clarify session renewal failures ([#5](https://github.com/tader/switchboard-plugin-ouderapp/issues/5)) ([48a190b](https://github.com/tader/switchboard-plugin-ouderapp/commit/48a190baebd15b9e1ed47184633c591f0f241dc5))
+
 ## 0.1.0 (2026-11-02)
 
 
