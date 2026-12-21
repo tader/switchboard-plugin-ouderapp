@@ -8,6 +8,8 @@ order: 1
 
 Choose **Persistent sign-in**, enter your organisation name or root `https://example.ouderportaal.nl` URL, username/email and password. The organisation name is in your activation email. Use a separate connection for each organisation/account. Your password is discarded after setup; the username, tokens and generated device metadata are stored encrypted for automatic renewal.
 
+Access tokens normally last 15 minutes. Switchboard renews them on demand with the same device identity, including after a restart. If session renewal is rejected, check for required sign-in steps in the official app and reconnect in Switchboard. A rejection alone does not establish whether the refresh token expired. For network errors, retry later.
+
 Enable **Allow messages and changes** only when you intend to send messages or change childcare requests. Backend account permissions still apply. Modules and options differ between organisations; inspect `parent/authorizations` and the planning responses. New passwords, pending declarations or other additional login steps must be handled in the official app before reconnecting.
 
 ## Read information
