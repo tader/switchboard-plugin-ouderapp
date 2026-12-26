@@ -1,0 +1,1631 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "OuderApp van Konnect",
+    "version": "1"
+  },
+  "paths": {
+    "/parent": {
+      "get": {
+        "operationId": "getParentProfile",
+        "summary": "Current parent profile"
+      }
+    },
+    "/parent/authorizations": {
+      "get": {
+        "operationId": "getParentPermissions",
+        "summary": "Available functions and permissions"
+      }
+    },
+    "/customer/info": {
+      "get": {
+        "operationId": "getOrganisationInfo",
+        "summary": "Childcare organisation information"
+      }
+    },
+    "/children/": {
+      "get": {
+        "operationId": "listChildren",
+        "summary": "Active and inactive children"
+      }
+    },
+    "/location/locations": {
+      "get": {
+        "operationId": "listLocations",
+        "summary": "Locations and child groups"
+      }
+    },
+    "/timeline/cards/v2/{before}": {
+      "get": {
+        "operationId": "getTimeline",
+        "summary": "Timeline before a millisecond timestamp",
+        "description": "Use the current Unix time in milliseconds initially; use dates in returned cards to request older entries. Equal timestamps can overlap; deduplicate by returned identifiers.",
+        "parameters": [
+          {
+            "name": "before",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/notification/notifications": {
+      "get": {
+        "operationId": "getNotificationCounts",
+        "summary": "Unread notification counts"
+      }
+    },
+    "/v2/albums/overview": {
+      "get": {
+        "operationId": "listAlbums",
+        "summary": "Available photo albums"
+      }
+    },
+    "/v2/albums/": {
+      "get": {
+        "operationId": "getAlbumPhotos",
+        "summary": "Photos from a general or favourites album",
+        "parameters": [
+          {
+            "name": "index",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "nrOfPhotos",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Album type as returned by the server."
+          }
+        ]
+      }
+    },
+    "/children/{childId}/album": {
+      "get": {
+        "operationId": "getChildPhotos",
+        "summary": "Paginated photos for one child",
+        "parameters": [
+          {
+            "name": "childId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "nrOfPhotos",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/children/{childId}/childdocuments/unread": {
+      "get": {
+        "operationId": "getUnreadChildDocumentCount",
+        "summary": "Unread child document count",
+        "parameters": [
+          {
+            "name": "childId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/journal/{journalId}/logmessage/{isLogMessage}": {
+      "get": {
+        "operationId": "getJournalEntries",
+        "summary": "Diary entries associated with a timeline card",
+        "description": "Use journalId and isLogMessage from a journal timeline card. Preserve the returned card types. Opening details may update read receipts.",
+        "parameters": [
+          {
+            "name": "journalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isLogMessage",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/logbook/overview": {
+      "get": {
+        "operationId": "listConversations",
+        "summary": "Conversations",
+        "description": "Use either index pagination or a from/to period.",
+        "parameters": [
+          {
+            "name": "index",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Unix milliseconds."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Unix milliseconds."
+          }
+        ]
+      }
+    },
+    "/logbook/details/{messageId}/summary/{includeSummary}": {
+      "get": {
+        "operationId": "getConversation",
+        "summary": "Conversation details",
+        "description": "Opening messages may update read receipts, even on a read-only connection. includeSummary is true or false.",
+        "parameters": [
+          {
+            "name": "messageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "includeSummary",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/htmlnews/view": {
+      "get": {
+        "operationId": "listNews",
+        "summary": "Organisation news",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/htmlnews/{newsId}": {
+      "get": {
+        "operationId": "getNews",
+        "summary": "News article details",
+        "parameters": [
+          {
+            "name": "newsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/newsletter": {
+      "get": {
+        "operationId": "listNewsletters",
+        "summary": "Newsletters",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/newsletter/generated/{newsletterId}": {
+      "get": {
+        "operationId": "getNewsletter",
+        "summary": "Newsletter content",
+        "parameters": [
+          {
+            "name": "newsletterId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/calendar/{from}/until/{until}": {
+      "get": {
+        "operationId": "getCalendar",
+        "summary": "Planning in a date range",
+        "description": "Dates use YYYYMMDD. Preserve warnings about an offline data connector; returned planning may be stale.",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{8}$",
+              "description": "Calendar date YYYYMMDD in the organisation’s local time."
+            }
+          },
+          {
+            "name": "until",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{8}$",
+              "description": "Calendar date YYYYMMDD in the organisation’s local time."
+            }
+          },
+          {
+            "name": "childIds",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated child IDs."
+          }
+        ]
+      }
+    },
+    "/calendar/detail/{date}/child/{childId}": {
+      "get": {
+        "operationId": "getChildDayPlanning",
+        "summary": "Planning details for one child and date",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{8}$",
+              "description": "Calendar date YYYYMMDD in the organisation’s local time."
+            }
+          },
+          {
+            "name": "childId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/booking/parent/overview": {
+      "get": {
+        "operationId": "listRequests",
+        "summary": "Paginated childcare requests",
+        "parameters": [
+          {
+            "name": "index",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "careTypes",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated care type values."
+          },
+          {
+            "name": "requestType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/booking/parent/{requestId}/detail": {
+      "get": {
+        "operationId": "getRequest",
+        "summary": "Childcare request status and details",
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/booking/parent/pendingapprovalcount": {
+      "get": {
+        "operationId": "getPendingRequestCount",
+        "summary": "Requests awaiting parent approval"
+      }
+    },
+    "/booking/parent/{requestType}/children/{childIds}/planning/{from}/{until}": {
+      "get": {
+        "operationId": "getAbsencePlanning",
+        "summary": "Current slots available for absence or exchange",
+        "description": "Use requestType absent for sickness/holiday; use the organisation’s returned planning, not reconstructed slots.",
+        "parameters": [
+          {
+            "name": "requestType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "childIds",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{8}$",
+              "description": "Calendar date YYYYMMDD in the organisation’s local time."
+            }
+          },
+          {
+            "name": "until",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{8}$",
+              "description": "Calendar date YYYYMMDD in the organisation’s local time."
+            }
+          }
+        ]
+      }
+    },
+    "/booking/parent/{requestType}/children/{childIds}/planning/availableslots/{from}/{until}": {
+      "get": {
+        "operationId": "getAvailableSlots",
+        "summary": "Available slots for extra childcare or exchange",
+        "parameters": [
+          {
+            "name": "requestType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "childIds",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{8}$",
+              "description": "Calendar date YYYYMMDD in the organisation’s local time."
+            }
+          },
+          {
+            "name": "until",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{8}$",
+              "description": "Calendar date YYYYMMDD in the organisation’s local time."
+            }
+          }
+        ]
+      }
+    },
+    "/booking/parent/{requestType}/expiryoptions/{date}": {
+      "get": {
+        "operationId": "getRequestExpiryOptions",
+        "summary": "Available on-hold expiry dates",
+        "parameters": [
+          {
+            "name": "requestType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{8}$",
+              "description": "Calendar date YYYYMMDD in the organisation’s local time."
+            }
+          }
+        ]
+      }
+    },
+    "/logbook/logmessage": {
+      "post": {
+        "operationId": "sendMessage",
+        "summary": "Start or reply to a conversation",
+        "description": "Requires Allow messages and changes. For a reply, preserve originalLogMessageIds, subject and child/group recipients from the conversation. For a new conversation, includedParentIds is optional. Sends immediately; check for an existing message before retrying after a timeout.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "originalLogMessageIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "nullable": true
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "subject": {
+                    "type": "string"
+                  },
+                  "childChildGroups": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "childId": {
+                          "type": "string"
+                        },
+                        "childGroupId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "childId",
+                        "childGroupId"
+                      ]
+                    },
+                    "minItems": 1
+                  },
+                  "includedParentIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "message",
+                  "childChildGroups"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/booking/parent/absent/multiple": {
+      "post": {
+        "operationId": "reportAbsence",
+        "summary": "Report sickness, holiday or other absence",
+        "description": "Requires Allow messages and changes. First obtain absence planning; preserve opaque slot metadata, externalId and attendanceSubCode. Ignore locked/unconfirmed slots. Check all returned validation messages.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reasonCode": {
+                    "type": "string",
+                    "enum": [
+                      "illness",
+                      "vacation",
+                      "unknown"
+                    ]
+                  },
+                  "remarks": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "childBookings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "childId": {
+                          "type": "string"
+                        },
+                        "selectedSlots": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "childGroupId": {
+                                "type": "string"
+                              },
+                              "selectedDate": {
+                                "oneOf": [
+                                  {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "Unix time in milliseconds."
+                                  },
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  }
+                                ],
+                                "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                              },
+                              "startTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              },
+                              "endTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              },
+                              "metadata": {
+                                "type": "object"
+                              },
+                              "externalId": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "attendanceSubCode": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "customTimes": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "childGroupId",
+                              "selectedDate",
+                              "startTime",
+                              "endTime"
+                            ]
+                          }
+                        },
+                        "selectedActivities": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "activityPlannedDateId": {
+                                "type": "string"
+                              },
+                              "activitySubscriptionId": {
+                                "type": "string"
+                              },
+                              "childGroupId": {
+                                "type": "string"
+                              },
+                              "selectedDate": {
+                                "oneOf": [
+                                  {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "Unix time in milliseconds."
+                                  },
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  }
+                                ],
+                                "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                              },
+                              "activityStartTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              },
+                              "activityEndTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "childId",
+                        "selectedSlots"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "reasonCode",
+                  "childBookings"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/booking/parent/extra/validate": {
+      "post": {
+        "operationId": "validateExtraCare",
+        "summary": "Validate extra childcare before submission",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "atomicTransaction": {
+                    "type": "boolean"
+                  },
+                  "remarks": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "onHoldUntil": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Unix time in milliseconds.",
+                    "nullable": true
+                  },
+                  "childBookings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "childId": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "oneOf": [
+                            {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "Unix time in milliseconds."
+                            },
+                            {
+                              "type": "string",
+                              "format": "date-time"
+                            }
+                          ],
+                          "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                        },
+                        "bookings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "dayType": {
+                                "type": "string"
+                              },
+                              "selectedSlots": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "childGroupId": {
+                                      "type": "string"
+                                    },
+                                    "selectedDate": {
+                                      "oneOf": [
+                                        {
+                                          "type": "integer",
+                                          "format": "int64",
+                                          "description": "Unix time in milliseconds."
+                                        },
+                                        {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        }
+                                      ],
+                                      "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                                    },
+                                    "startTime": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "description": "Unix time in milliseconds."
+                                    },
+                                    "endTime": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "description": "Unix time in milliseconds."
+                                    },
+                                    "metadata": {
+                                      "type": "object"
+                                    },
+                                    "externalId": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "attendanceSubCode": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "customTimes": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "childGroupId",
+                                    "selectedDate",
+                                    "startTime",
+                                    "endTime"
+                                  ]
+                                }
+                              },
+                              "selectedActivities": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "activityPlannedDateId": {
+                                      "type": "string"
+                                    },
+                                    "activitySubscriptionId": {
+                                      "type": "string"
+                                    },
+                                    "childGroupId": {
+                                      "type": "string"
+                                    },
+                                    "selectedDate": {
+                                      "oneOf": [
+                                        {
+                                          "type": "integer",
+                                          "format": "int64",
+                                          "description": "Unix time in milliseconds."
+                                        },
+                                        {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        }
+                                      ],
+                                      "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                                    },
+                                    "activityStartTime": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "description": "Unix time in milliseconds."
+                                    },
+                                    "activityEndTime": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "description": "Unix time in milliseconds."
+                                    }
+                                  }
+                                }
+                              },
+                              "productCredits": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "productCreditId": {
+                                      "type": "string"
+                                    },
+                                    "usedCredit": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "productCreditId",
+                                    "usedCredit"
+                                  ]
+                                }
+                              },
+                              "paidRemainingOnInvoice": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "dayType",
+                              "selectedSlots"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "childId",
+                        "date",
+                        "bookings"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "atomicTransaction",
+                  "childBookings"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/booking/parent/extra/process": {
+      "post": {
+        "operationId": "requestExtraCare",
+        "summary": "Submit extra childcare requests",
+        "description": "Validate and inspect costs before submitting. An accepted request can still await approval or be partially processed. Do not automatically retry a timed-out submission.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "atomicTransaction": {
+                    "type": "boolean"
+                  },
+                  "remarks": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "onHoldUntil": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Unix time in milliseconds.",
+                    "nullable": true
+                  },
+                  "childBookings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "childId": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "oneOf": [
+                            {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "Unix time in milliseconds."
+                            },
+                            {
+                              "type": "string",
+                              "format": "date-time"
+                            }
+                          ],
+                          "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                        },
+                        "bookings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "dayType": {
+                                "type": "string"
+                              },
+                              "selectedSlots": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "childGroupId": {
+                                      "type": "string"
+                                    },
+                                    "selectedDate": {
+                                      "oneOf": [
+                                        {
+                                          "type": "integer",
+                                          "format": "int64",
+                                          "description": "Unix time in milliseconds."
+                                        },
+                                        {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        }
+                                      ],
+                                      "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                                    },
+                                    "startTime": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "description": "Unix time in milliseconds."
+                                    },
+                                    "endTime": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "description": "Unix time in milliseconds."
+                                    },
+                                    "metadata": {
+                                      "type": "object"
+                                    },
+                                    "externalId": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "attendanceSubCode": {
+                                      "type": "string",
+                                      "nullable": true
+                                    },
+                                    "customTimes": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "childGroupId",
+                                    "selectedDate",
+                                    "startTime",
+                                    "endTime"
+                                  ]
+                                }
+                              },
+                              "selectedActivities": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "activityPlannedDateId": {
+                                      "type": "string"
+                                    },
+                                    "activitySubscriptionId": {
+                                      "type": "string"
+                                    },
+                                    "childGroupId": {
+                                      "type": "string"
+                                    },
+                                    "selectedDate": {
+                                      "oneOf": [
+                                        {
+                                          "type": "integer",
+                                          "format": "int64",
+                                          "description": "Unix time in milliseconds."
+                                        },
+                                        {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        }
+                                      ],
+                                      "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                                    },
+                                    "activityStartTime": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "description": "Unix time in milliseconds."
+                                    },
+                                    "activityEndTime": {
+                                      "type": "integer",
+                                      "format": "int64",
+                                      "description": "Unix time in milliseconds."
+                                    }
+                                  }
+                                }
+                              },
+                              "productCredits": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "productCreditId": {
+                                      "type": "string"
+                                    },
+                                    "usedCredit": {
+                                      "type": "number"
+                                    }
+                                  },
+                                  "required": [
+                                    "productCreditId",
+                                    "usedCredit"
+                                  ]
+                                }
+                              },
+                              "paidRemainingOnInvoice": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "dayType",
+                              "selectedSlots"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "childId",
+                        "date",
+                        "bookings"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "atomicTransaction",
+                  "childBookings"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/booking/parent/interchange/multiple": {
+      "post": {
+        "operationId": "requestExchange",
+        "summary": "Request an exchange of childcare days",
+        "description": "Use current absent and available slots. Inspect validation and approval status. Do not automatically retry.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "atomicTransaction": {
+                    "type": "boolean"
+                  },
+                  "remarks": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "onHoldUntil": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "Unix time in milliseconds.",
+                    "nullable": true
+                  },
+                  "childBookings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "childId": {
+                          "type": "string"
+                        },
+                        "absentSlots": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "childGroupId": {
+                                "type": "string"
+                              },
+                              "selectedDate": {
+                                "oneOf": [
+                                  {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "Unix time in milliseconds."
+                                  },
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  }
+                                ],
+                                "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                              },
+                              "startTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              },
+                              "endTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              },
+                              "metadata": {
+                                "type": "object"
+                              },
+                              "externalId": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "attendanceSubCode": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "customTimes": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "childGroupId",
+                              "selectedDate",
+                              "startTime",
+                              "endTime"
+                            ]
+                          }
+                        },
+                        "attendSlots": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "childGroupId": {
+                                "type": "string"
+                              },
+                              "selectedDate": {
+                                "oneOf": [
+                                  {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "Unix time in milliseconds."
+                                  },
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  }
+                                ],
+                                "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                              },
+                              "startTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              },
+                              "endTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              },
+                              "metadata": {
+                                "type": "object"
+                              },
+                              "externalId": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "attendanceSubCode": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "customTimes": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "childGroupId",
+                              "selectedDate",
+                              "startTime",
+                              "endTime"
+                            ]
+                          }
+                        },
+                        "absentActivities": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "activityPlannedDateId": {
+                                "type": "string"
+                              },
+                              "activitySubscriptionId": {
+                                "type": "string"
+                              },
+                              "childGroupId": {
+                                "type": "string"
+                              },
+                              "selectedDate": {
+                                "oneOf": [
+                                  {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "Unix time in milliseconds."
+                                  },
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  }
+                                ],
+                                "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                              },
+                              "activityStartTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              },
+                              "activityEndTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              }
+                            }
+                          }
+                        },
+                        "attendActivities": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "activityPlannedDateId": {
+                                "type": "string"
+                              },
+                              "activitySubscriptionId": {
+                                "type": "string"
+                              },
+                              "childGroupId": {
+                                "type": "string"
+                              },
+                              "selectedDate": {
+                                "oneOf": [
+                                  {
+                                    "type": "integer",
+                                    "format": "int64",
+                                    "description": "Unix time in milliseconds."
+                                  },
+                                  {
+                                    "type": "string",
+                                    "format": "date-time"
+                                  }
+                                ],
+                                "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                              },
+                              "activityStartTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              },
+                              "activityEndTime": {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "childId",
+                        "absentSlots",
+                        "attendSlots"
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "atomicTransaction",
+                  "childBookings"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/booking/parent/calculate/costs": {
+      "post": {
+        "operationId": "calculateCareCosts",
+        "summary": "Calculate costs for selected slots",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "childId": {
+                      "type": "string"
+                    },
+                    "selectedSlots": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "childGroupId": {
+                            "type": "string"
+                          },
+                          "selectedDate": {
+                            "oneOf": [
+                              {
+                                "type": "integer",
+                                "format": "int64",
+                                "description": "Unix time in milliseconds."
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            ],
+                            "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                          },
+                          "startTime": {
+                            "type": "integer",
+                            "format": "int64",
+                            "description": "Unix time in milliseconds."
+                          },
+                          "endTime": {
+                            "type": "integer",
+                            "format": "int64",
+                            "description": "Unix time in milliseconds."
+                          },
+                          "metadata": {
+                            "type": "object"
+                          },
+                          "externalId": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "attendanceSubCode": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "customTimes": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "childGroupId",
+                          "selectedDate",
+                          "startTime",
+                          "endTime"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "childId",
+                    "selectedSlots"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/booking/parent/calculate/costs/slots": {
+      "post": {
+        "operationId": "calculateSlotCosts",
+        "summary": "Calculate per-slot costs for a child",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "childId": {
+                    "type": "string"
+                  },
+                  "dayType": {
+                    "type": "string"
+                  },
+                  "selectedSlots": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "childGroupId": {
+                          "type": "string"
+                        },
+                        "selectedDate": {
+                          "oneOf": [
+                            {
+                              "type": "integer",
+                              "format": "int64",
+                              "description": "Unix time in milliseconds."
+                            },
+                            {
+                              "type": "string",
+                              "format": "date-time"
+                            }
+                          ],
+                          "description": "Preserve server slot values. The app serializes JavaScript Date selections as ISO 8601 strings; existing planning can use Unix milliseconds."
+                        },
+                        "startTime": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Unix time in milliseconds."
+                        },
+                        "endTime": {
+                          "type": "integer",
+                          "format": "int64",
+                          "description": "Unix time in milliseconds."
+                        },
+                        "metadata": {
+                          "type": "object"
+                        },
+                        "externalId": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "attendanceSubCode": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "customTimes": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "childGroupId",
+                        "selectedDate",
+                        "startTime",
+                        "endTime"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "childId",
+                  "dayType",
+                  "selectedSlots"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/booking/parent/children/{childIds}/productcredits/{date}": {
+      "post": {
+        "operationId": "getProductCredits",
+        "summary": "Available credits for selected children and date",
+        "parameters": [
+          {
+            "name": "childIds",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{8}$",
+              "description": "Calendar date YYYYMMDD in the organisation’s local time."
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "productCreditId": {
+                      "type": "string"
+                    },
+                    "cost": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "productCreditId",
+                    "cost"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/booking/parent/cancel/{requestId}": {
+      "put": {
+        "operationId": "cancelRequest",
+        "summary": "Cancel a childcare request",
+        "description": "Requires Allow messages and changes. Fetch request details first and confirm its current state allows cancellation. Sends JSON null.",
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "nullable": true,
+                "example": null
+              },
+              "example": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

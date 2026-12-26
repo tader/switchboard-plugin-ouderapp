@@ -55,7 +55,7 @@ test('headless login sends captured request shape, verifies profile and discards
   assert.ok(result.credentials.expiresAt > Date.now());
 });
 
-test('different organisations have isolated identity, API host, API reference and devices', async t => {
+test('different organisations have isolated identity, API host and devices', async t => {
   const calls = [];
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     calls.push({ url, options });
@@ -67,7 +67,6 @@ test('different organisations have isolated identity, API host, API reference an
   for (const c of [a, b]) {
     assert.equal(service().baseUrl(c), `${c.config.portal}/restservices-parent/`);
     assert.deepEqual(service().allowedHosts(c), [new URL(c.config.portal).hostname]);
-    assert.equal(service().openapi(c).servers[0].url, service().baseUrl(c));
   }
   assert.ok(calls.every(c => [portal, other].includes(new URL(c.url).origin)));
 });
