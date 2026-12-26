@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/tader/switchboard-plugin-ouderapp/compare/v0.1.1...v0.2.0) (2026-12-26)
+
+
+### Features
+
+* isolate sign-in and require explicit API permissions ([#7](https://github.com/tader/switchboard-plugin-ouderapp/issues/7)) ([263c871](https://github.com/tader/switchboard-plugin-ouderapp/commit/263c8718301e9fceb8551f6eb26a8bb88a24b45e))
+
 ## [0.1.1](https://github.com/tader/switchboard-plugin-ouderapp/compare/v0.1.0...v0.1.1) (2026-12-21)
 
 
