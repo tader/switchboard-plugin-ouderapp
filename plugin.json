@@ -1,7 +1,7 @@
 {
   "id": "ouderapp",
   "name": "OuderApp van Konnect",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Generic childcare updates, photos, messages, planning and optional requests.",
   "main": "index.js",
   "icon": "icon.svg"
