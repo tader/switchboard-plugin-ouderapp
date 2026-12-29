@@ -6,10 +6,6 @@ order: 1
 
 # Connecting OuderApp van Konnect
 
-Choose the organisation shown in your activation email. Switchboard limits authentication and parent API calls to that one HTTPS subdomain of `ouderportaal.nl`. The isolated plugin reads the sign-in fields and the stored session for this connection. The administrator must approve **Allow messages and changes** before you can enable it on a connection.
-
-Before upgrading, back up the Switchboard database and encryption key. An administrator can migrate eligible connections offline after reviewing the target organisation and permissions. This preserves the device identity, refresh token and previous write choice. If a new sign-in is necessary, select the same organisation. To change organisations, create a separate connection.
-
 Choose **Persistent sign-in**, enter your organisation name or root `https://example.ouderportaal.nl` URL, username/email and password. The organisation name is in your activation email. Use a separate connection for each organisation/account. Your password is discarded after setup; the username, tokens and generated device metadata are stored encrypted for automatic renewal.
 
 Access tokens normally last 15 minutes. Switchboard renews them on demand with the same device identity, including after a restart. If session renewal is rejected, check for required sign-in steps in the official app and reconnect in Switchboard. A rejection alone does not establish whether the refresh token expired. For network errors, retry later.

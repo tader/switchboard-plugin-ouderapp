@@ -2,7 +2,7 @@
 
 Connect Konnect childcare parent portals to [Switchboard](https://github.com/tader/switchboard). Access your children, locations, timeline, photos, diary, news, conversations and planning through Switchboard's HTTP API, API console and MCP operations.
 
-Install **`tader/switchboard-plugin-ouderapp`** from **Plugins → Install from GitHub**. Requires Node.js 24 or later, with no extra dependencies or OAuth registration.
+Install **`tader/switchboard-plugin-ouderapp`** from **Plugins → Install from GitHub**. Requires Node.js 24 or later, with no extra dependencies or OAuth registration. Before the first stable release, explicitly select the development branch containing the implementation.
 
 ## Connect
 
@@ -52,9 +52,3 @@ npm test
 ```
 
 Tests use synthetic accounts, organisations and tokens. See [RESEARCH.md](RESEARCH.md) for protocol evidence and live-verification limits. Release Please manages version/changelog PRs and releases, updating package and plugin versions together. Required CI runs on all branches and is explicitly dispatched for release PRs. `main` requires PRs, passing up-to-date CI and resolved conversations, including for administrators.
-
-## Isolated sign-in
-
-Use a Switchboard release with isolated authentication adapters. See the [connection guide](docs/ouderapp.md) for permissions and upgrade requirements. Older servers cannot load this manifest safely.
-
-With previous release tags available, run `SWITCHBOARD_CORE=/path/to/compatible/checkout node scripts/upgrade.mjs` from the repository root. This uses synthetic sign-ins and a temporary database. It checks the encrypted session, connection identity, access rules and renewal without calling the live API.
