@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/tader/switchboard-plugin-ouderapp/compare/v0.2.0...v0.3.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#9](https://github.com/tader/switchboard-plugin-ouderapp/issues/9))
+
+### Features
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#9](https://github.com/tader/switchboard-plugin-ouderapp/issues/9)) ([32a52c5](https://github.com/tader/switchboard-plugin-ouderapp/commit/32a52c549784df089ae21706a5a4ed340c971eab))
+
 ## [0.2.0](https://github.com/tader/switchboard-plugin-ouderapp/compare/v0.1.1...v0.2.0) (2026-12-26)
 
 
